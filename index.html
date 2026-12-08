@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KERNO: portal curado de herramientas Open Source, stacks recomendados y referencia CLI para desarrolladores e Ingeniería en Computación.">
+  <title>KERNO — Portal de Herramientas Open Source</title>
+  <link rel="icon" type="image/svg+xml" href="img/kerno-logo.svg">
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <!-- Hoja de estilos personalizada (sobrescribe y eleva Bootstrap) -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Bootstrap 5.3.3 Bundle (Popper + Modal + Collapse + Tooltips + Toast) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+    defer
+  ></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Header con Bootstrap Navbar responsiva y fija -->
+  <header class="site-header sticky-top" role="banner">
+    <nav class="navbar navbar-expand-xl py-0 h-100" aria-label="Navegación principal">
+      <div class="container-xxl header-container">
+        <a class="navbar-brand brand me-3" href="#inicio" data-view-trigger="home" aria-label="KERNO — Ir al inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="img/kerno-logo.svg" alt="" width="34" height="34" decoding="async">
+          </span>
+          <span class="brand-name">KERNO</span>
+        </a>
+
+        <button
+          class="navbar-toggler custom-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#primaryNavbar"
+          aria-controls="primaryNavbar"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNavbar">
+          <ul class="navbar-nav primary-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <button type="button" class="nav-link is-active" data-view-trigger="home" aria-current="page">
+                Inicio
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-view-trigger="directory">
+                Directorio
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-view-trigger="stacks">
+                Stacks
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-view-trigger="about">
+                Nosotros
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-view-trigger="story">
+                Historia
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-view-trigger="survey">
+                Encuesta
+              </button>
+            </li>
+          </ul>
+
+          <div class="header-right d-flex align-items-center gap-2">
+            <div class="header-search" role="search" aria-label="Búsqueda rápida de herramientas">
+              <label class="sr-only" for="search-input">Buscar herramientas por nombre, descripción, lenguaje o comando</label>
+              <div class="search-field">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input
+                  id="search-input"
+                  class="search-input"
+                  type="search"
+                  name="q"
+                  placeholder="Buscar herramientas o CLI..."
+                  autocomplete="off"
+                  aria-describedby="results-counter"
+                >
+                <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="my-stack-btn"
+              class="btn-stack-nav"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#stackOffcanvas"
+              aria-controls="stackOffcanvas"
+              title="Abrir constructor Mi Stack"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <span>Mi Stack</span>
+              <span id="stack-badge-count" class="stack-nav-badge">0</span>
+            </button>
+
+            <button
+              type="button"
+              id="suggest-tool-btn"
+              class="btn-suggest-nav"
+              data-bs-toggle="modal"
+              data-bs-target="#suggestModal"
+              title="Proponer una herramienta Open Source"
+            >
+              + Sugerir
+            </button>
+
+            <button
+              type="button"
+              id="theme-toggle"
+              class="theme-toggle"
+              aria-label="Cambiar a tema claro"
+              aria-pressed="false"
+              data-bs-toggle="tooltip"
+              data-bs-placement="bottom"
+              title="Alternar tema claro / oscuro"
+            >
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span class="theme-label">Claro</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Barra de filtros fija (visible en la vista Directorio Completo) -->
+  <nav id="filter-bar" class="filter-bar" aria-label="Filtros y ordenación del catálogo" hidden>
+    <div class="container-xxl filter-bar-inner">
+      <ul class="category-pills" role="list" aria-label="Categorías tecnológicas">
+        <li>
+          <button type="button" class="category-pill is-active" data-category="top" aria-pressed="true">
+            <span>★ Más Descargadas</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="category-pill" data-category="Editores &amp; IDEs" aria-pressed="false">
+            <span>Editores &amp; IDEs</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="category-pill" data-category="Frontend &amp; UI" aria-pressed="false">
+            <span>Frontend &amp; UI</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="category-pill" data-category="Backend &amp; APIs" aria-pressed="false">
+            <span>Backend &amp; APIs</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="category-pill" data-category="Bases de Datos" aria-pressed="false">
+            <span>Bases de Datos</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="category-pill" data-category="DevOps &amp; CLI" aria-pressed="false">
+            <span>DevOps &amp; CLI</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="filter-controls">
+        <div class="control-group">
+          <label class="sr-only" for="sort-select">Ordenar herramientas</label>
+          <select id="sort-select" class="form-select form-select-sm compact-select" name="sort" aria-label="Ordenar herramientas">
+            <option value="stars">Populares (GitHub ★)</option>
+            <option value="name">Nombre (A-Z)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="sr-only" for="license-select">Filtrar por licencia</label>
+          <select id="license-select" class="form-select form-select-sm compact-select" name="license" aria-label="Filtrar por licencia">
+            <option value="all">Licencia: Todas</option>
+            <option value="MIT">MIT</option>
+            <option value="Apache 2.0">Apache 2.0</option>
+            <option value="GPL-2.0">GPL-2.0</option>
+            <option value="GPL-3.0">GPL-3.0</option>
+            <option value="MPL-2.0">MPL-2.0</option>
+            <option value="PostgreSQL">PostgreSQL</option>
+            <option value="Dominio Público">Dominio Público</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal con Bootstrap Grid -->
+  <main id="main-content" class="container-xxl main-content" tabindex="-1">
+    <!-- ===================================================================
+         VISTA 1: INICIO (Landing Page Visual)
+         =================================================================== -->
+    <div id="view-home" class="view-panel">
+      <!-- Hero Panorámico Equilibrado (2 columnas sobre malla abierta) -->
+      <section class="hero hero-split" aria-labelledby="hero-title">
+        <div class="hero-mesh" aria-hidden="true"></div>
+
+        <div class="row g-5 align-items-center hero-split-row">
+          <!-- Columna Izquierda: Bienvenida y Acciones -->
+          <div class="col-12 col-lg-6">
+            <div class="hero-copy-split">
+              <p class="hero-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                Bienvenido a KERNO • Edición 2026
+              </p>
+
+              <h1 id="hero-title" class="hero-title hero-title-split">
+                Bienvenido a KERNO.<br>
+                <span class="hero-title-accent">El núcleo del ecosistema Open Source.</span>
+              </h1>
+
+              <p class="hero-subtitle hero-subtitle-split">
+                Descubre, compara e instala las herramientas libres que impulsan la ingeniería de software moderna, con vistas previas reales y scripts listos para Windows, macOS y Linux.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn-hero-primary" data-view-trigger="directory">
+                  Explorar Directorio →
+                </button>
+                <button type="button" class="btn-hero-secondary" data-view-trigger="stacks">
+                  Ver Stacks Curados
+                </button>
+              </div>
+
+              <ul class="hero-trust-strip hero-trust-left" aria-label="Características clave de KERNO">
+                <li><strong id="hero-tool-count">20 verificadas</strong></li>
+                <li aria-hidden="true">·</li>
+                <li>5 categorías</li>
+                <li aria-hidden="true">·</li>
+                <li>Scripts <code>.ps1</code> y <code>.sh</code></li>
+                <li aria-hidden="true">·</li>
+                <li>100% Open Source</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Bento Visual (Terminal + 2 tarjetas rápidas) -->
+          <div class="col-12 col-lg-6">
+            <div class="hero-bento" aria-label="Vista previa interactiva de KERNO">
+              <div class="code-window">
+                <div class="window-chrome">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                  </div>
+                  <div class="window-tabs" role="tablist" aria-label="Vistas de la ventana de código">
+                    <button type="button" class="window-tab is-active" role="tab" aria-selected="true" data-code-tab="terminal">
+                      zsh — kerno
+                    </button>
+                    <button type="button" class="window-tab" role="tab" aria-selected="false" data-code-tab="editor">
+                      stack.config.ts
+                    </button>
+                  </div>
+                </div>
+
+                <div class="window-pane" data-code-pane="terminal" role="tabpanel">
+                  <div class="term-line term-line-1">
+                    <span class="t-prompt">❯</span>
+                    <span class="t-cmd">npm create vite@latest</span>
+                    <span class="t-arg">kerno-app -- --template react-ts</span>
+                  </div>
+                  <div class="term-line term-line-2 t-muted">
+                    ✓ Scaffolding project in ./kerno-app (142ms)
+                  </div>
+                  <div class="term-line term-line-3">
+                    <span class="t-prompt">❯</span>
+                    <span class="t-cmd">docker compose up</span>
+                    <span class="t-arg">-d postgres</span>
+                  </div>
+                  <div class="term-line term-line-4 t-success">
+                    ✔ Container postgres:17  Started  (port 5432)
+                  </div>
+                  <div class="term-line term-line-5">
+                    <span class="t-prompt">❯</span>
+                    <span class="t-cmd">nvim</span>
+                    <span class="t-arg">src/main.tsx</span>
+                    <span class="term-cursor" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <div class="window-pane" data-code-pane="editor" role="tabpanel" hidden>
+                  <pre class="editor-code"><code><span class="c-kw">import</span> { defineStack } <span class="c-kw">from</span> <span class="c-str">"kerno"</span>;
+
+<span class="c-kw">export default</span> defineStack({
+  editor: <span class="c-str">"neovim"</span>,
+  frontend: [<span class="c-str">"vite"</span>, <span class="c-str">"react"</span>, <span class="c-str">"tailwindcss"</span>],
+  api: <span class="c-str">"fastapi"</span>,
+  database: <span class="c-str">"postgresql"</span>,
+  runtime: <span class="c-str">"docker"</span>,
+  license: <span class="c-str">"MIT"</span>
+});</code></pre>
+                </div>
+              </div>
+
+              <div class="row g-3 mt-1">
+                <div class="col-12 col-sm-6">
+                  <button
+                    type="button"
+                    class="hero-mini-card w-100"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#stackOffcanvas"
+                    aria-controls="stackOffcanvas"
+                  >
+                    <span class="hero-mini-logo" aria-hidden="true">
+                      <img src="img/kerno-logo.svg" alt="" width="34" height="34" decoding="async">
+                    </span>
+                    <span class="hero-mini-text">
+                      <span class="hero-mini-title">Constructor Mi Stack</span>
+                      <span class="hero-mini-sub">Genera scripts .ps1 y .sh →</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <button
+                    type="button"
+                    class="hero-mini-card w-100"
+                    data-view-trigger="directory"
+                  >
+                    <span class="hero-mini-star" aria-hidden="true">★</span>
+                    <span class="hero-mini-text">
+                      <span class="hero-mini-title">Más Descargadas</span>
+                      <span class="hero-mini-sub">VS Code, React, Docker, Git →</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Herramientas Destacadas (Bootstrap Grid + Cards personalizadas) -->
+      <section class="home-section" aria-labelledby="featured-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="featured-heading" class="section-title">Herramientas Destacadas</h2>
+            <p class="section-subtitle">Tres piezas esenciales seleccionadas por rendimiento, adopción y arquitectura abierta.</p>
+          </div>
+          <button type="button" class="section-action" data-view-trigger="directory">
+            Ver todas →
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <!-- Destacada 1: Neovim -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 featured-card featured-neovim">
+              <div class="featured-cover" aria-hidden="true">
+                <div class="cover-pattern"></div>
+                <div class="cover-preview">
+                  <div class="cover-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 4l4 2v14l-4-2V4z"/><path d="M19 4l-4 2v14l4-2V4z"/><path d="M9 6l6 12"/>
+                    </svg>
+                  </div>
+                  <div class="mini-ui">
+                    <div class="mini-ui-bar">
+                      <span class="mini-pill mini-pill-green">NORMAL</span>
+                      <span class="mini-text">init.lua • LSP</span>
+                    </div>
+                    <div class="mini-ui-line">vim.lsp.enable(<span class="mini-accent">"ts_ls"</span>)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body featured-body">
+                <div class="featured-meta">
+                  <span class="featured-cat">Editores &amp; IDEs</span>
+                  <span class="tool-stars"><span class="star-glyph" aria-hidden="true">★</span>88.5k</span>
+                </div>
+                <h3 class="featured-name">Neovim</h3>
+                <p class="featured-desc">
+                  Edición modal extensible con LuaJIT, cliente LSP integrado y Tree-sitter para máxima velocidad en terminal.
+                </p>
+                <button type="button" class="featured-btn" data-details-id="neovim">
+                  Abrir ficha técnica →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destacada 2: Vite -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 featured-card featured-vite">
+              <div class="featured-cover" aria-hidden="true">
+                <div class="cover-pattern"></div>
+                <div class="cover-preview">
+                  <div class="cover-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5.5L12 20.5L20 5.5" stroke="#BD34FE"/>
+                      <path d="M13.5 3L8.5 12.5H12.5L11 19L16.5 9.5H12.5L13.5 3Z" stroke="#FFEA83" fill="#FFEA83" fill-opacity="0.25"/>
+                    </svg>
+                  </div>
+                  <div class="mini-ui">
+                    <div class="mini-ui-bar">
+                      <span class="mini-pill mini-pill-purple">VITE v6</span>
+                      <span class="mini-text">ready in 142 ms</span>
+                    </div>
+                    <div class="mini-ui-line">➜ Local: <span class="mini-accent">localhost:5173</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body featured-body">
+                <div class="featured-meta">
+                  <span class="featured-cat">Frontend &amp; UI</span>
+                  <span class="tool-stars"><span class="star-glyph" aria-hidden="true">★</span>72.1k</span>
+                </div>
+                <h3 class="featured-name">Vite</h3>
+                <p class="featured-desc">
+                  Servidor de desarrollo ESM nativo con HMR instantáneo y empaquetado de producción optimizado para la web moderna.
+                </p>
+                <button type="button" class="featured-btn" data-details-id="vite">
+                  Abrir ficha técnica →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destacada 3: Docker -->
+          <div class="col-12 col-md-12 col-lg-4">
+            <article class="card h-100 featured-card featured-docker">
+              <div class="featured-cover" aria-hidden="true">
+                <div class="cover-pattern"></div>
+                <div class="cover-preview">
+                  <div class="cover-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 13h15.5c1 0 2.5-.5 2.5-2 0 5-3.5 8-9.5 8C6 19 3 16.5 3 13z"/>
+                      <rect x="6" y="9" width="3" height="3"/><rect x="10" y="9" width="3" height="3"/>
+                      <rect x="14" y="9" width="3" height="3"/><rect x="10" y="5.5" width="3" height="3"/>
+                    </svg>
+                  </div>
+                  <div class="mini-ui">
+                    <div class="mini-ui-bar">
+                      <span class="mini-pill mini-pill-blue">RUNNING</span>
+                      <span class="mini-text">postgres:16-alpine</span>
+                    </div>
+                    <div class="mini-ui-line">port :5432/tcp • <span class="mini-accent">healthy</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body featured-body">
+                <div class="featured-meta">
+                  <span class="featured-cat">DevOps &amp; CLI</span>
+                  <span class="tool-stars"><span class="star-glyph" aria-hidden="true">★</span>69.6k</span>
+                </div>
+                <h3 class="featured-name">Docker</h3>
+                <p class="featured-desc">
+                  Contenedores reproducibles para aislar dependencias, replicar producción en local y automatizar despliegues CI/CD.
+                </p>
+                <button type="button" class="featured-btn" data-details-id="docker">
+                  Abrir ficha técnica →
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accesos Rápidos por Categoría (Bootstrap Grid: row-cols responsive) -->
+      <section class="home-section" aria-labelledby="quick-cats-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="quick-cats-heading" class="section-title">Explorar por Categoría</h2>
+            <p class="section-subtitle">Salta directamente al directorio filtrado según tu área de trabajo.</p>
+          </div>
+        </div>
+
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-5">
+          <div class="col">
+            <button type="button" class="quick-cat-card w-100 h-100" data-jump-category="Editores &amp; IDEs">
+              <span class="quick-cat-icon cat-editors" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="quick-cat-title">Editores &amp; IDEs</span>
+              <span class="quick-cat-count" data-cat-count="Editores &amp; IDEs">4 recursos</span>
+            </button>
+          </div>
+
+          <div class="col">
+            <button type="button" class="quick-cat-card w-100 h-100" data-jump-category="Frontend &amp; UI">
+              <span class="quick-cat-icon cat-frontend" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </span>
+              <span class="quick-cat-title">Frontend &amp; UI</span>
+              <span class="quick-cat-count" data-cat-count="Frontend &amp; UI">4 recursos</span>
+            </button>
+          </div>
+
+          <div class="col">
+            <button type="button" class="quick-cat-card w-100 h-100" data-jump-category="Backend &amp; APIs">
+              <span class="quick-cat-icon cat-backend" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="6" rx="2"></rect>
+                  <rect x="2" y="14" width="20" height="6" rx="2"></rect>
+                  <path d="M6 7h.01M6 17h.01"></path>
+                </svg>
+              </span>
+              <span class="quick-cat-title">Backend &amp; APIs</span>
+              <span class="quick-cat-count" data-cat-count="Backend &amp; APIs">4 recursos</span>
+            </button>
+          </div>
+
+          <div class="col">
+            <button type="button" class="quick-cat-card w-100 h-100" data-jump-category="Bases de Datos">
+              <span class="quick-cat-icon cat-databases" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                  <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+                  <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+                </svg>
+              </span>
+              <span class="quick-cat-title">Bases de Datos</span>
+              <span class="quick-cat-count" data-cat-count="Bases de Datos">4 recursos</span>
+            </button>
+          </div>
+
+          <div class="col">
+            <button type="button" class="quick-cat-card w-100 h-100" data-jump-category="DevOps &amp; CLI">
+              <span class="quick-cat-icon cat-devops" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </span>
+              <span class="quick-cat-title">DevOps &amp; CLI</span>
+              <span class="quick-cat-count" data-cat-count="DevOps &amp; CLI">4 recursos</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 2: DIRECTORIO COMPLETO (Bootstrap Grid de Cards)
+         =================================================================== -->
+    <div id="view-directory" class="view-panel" hidden>
+      <section class="catalog-section" aria-label="Catálogo de herramientas Open Source">
+        <div class="catalog-meta">
+          <div class="catalog-title-row">
+            <h2 id="catalog-heading" class="catalog-heading">Más Descargadas</h2>
+            <p id="results-counter" class="results-counter" role="status" aria-live="polite" aria-atomic="true">
+              <strong id="visible-count">0</strong> de <span id="total-count">0</span>
+            </p>
+          </div>
+          <div class="catalog-meta-actions">
+            <button type="button" id="reset-filters-btn" class="reset-link" hidden>
+              Limpiar filtros
+            </button>
+            <div class="view-mode-switch" role="group" aria-label="Modo de visualización del directorio">
+              <button type="button" class="view-mode-btn is-active" data-layout-mode="carousel" aria-pressed="true" title="Vista Carrusel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                  <path d="M1 9v6M23 9v6"></path>
+                </svg>
+                <span>Carrusel</span>
+              </button>
+              <button type="button" class="view-mode-btn" data-layout-mode="grid" aria-pressed="false" title="Vista Cuadrícula">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>Cuadrícula</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modo 1: Carrusel Showcase (Izquierda info / Derecha visual) -->
+        <div id="tools-carousel" class="tool-carousel" aria-roledescription="carousel" aria-label="Carrusel de herramientas">
+          <div id="carousel-stage" class="carousel-stage">
+            <div class="row g-4 align-items-center">
+              <div class="col-12 col-lg-6">
+                <div id="carousel-info" class="carousel-info">
+                  <!-- Información de la herramienta activa -->
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="carousel-visual-wrap">
+                  <div id="carousel-mockup" class="ui-mockup-frame carousel-mockup" role="img" aria-label=""></div>
+                  <p id="carousel-caption" class="carousel-visual-caption"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls-bar">
+            <button type="button" id="carousel-prev" class="carousel-nav-btn" aria-label="Herramienta anterior">
+              ← Anterior
+            </button>
+
+            <div class="carousel-status">
+              <span id="carousel-counter" class="carousel-counter">1 / 20</span>
+              <span class="carousel-kbd-hint">Usa <kbd>←</kbd> <kbd>→</kbd> del teclado</span>
+            </div>
+
+            <button type="button" id="carousel-next" class="carousel-nav-btn" aria-label="Siguiente herramienta">
+              Siguiente →
+            </button>
+          </div>
+
+          <div id="carousel-thumbs" class="carousel-thumbs" role="tablist" aria-label="Seleccionar herramienta en el carrusel">
+            <!-- Píldoras rápidas inyectadas dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Modo 2: Cuadrícula minimalista -->
+        <div id="tools-grid" class="row g-4" aria-live="polite" hidden>
+          <!-- Columnas Bootstrap + <article class="card tool-card"> inyectadas con DocumentFragment -->
+        </div>
+
+        <div id="empty-state" class="empty-state" role="status" aria-live="polite" hidden>
+          <h3 class="empty-state-title">Sin coincidencias en el catálogo</h3>
+          <p class="empty-state-description">
+            No hay herramientas que coincidan con la búsqueda o los filtros activos. Prueba con otro término o restablece los filtros.
+          </p>
+          <button type="button" id="empty-reset-btn" class="empty-reset-btn">
+            Mostrar todas las herramientas
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 3: STACKS CURADOS (Bootstrap Grid de colecciones)
+         =================================================================== -->
+    <div id="view-stacks" class="view-panel" hidden>
+      <section class="stacks-section" aria-labelledby="stacks-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="stacks-heading" class="section-title">Stacks Curados</h2>
+            <p class="section-subtitle">
+              Combinaciones probadas de herramientas Open Source listas para proyectos reales. Haz clic en cualquier recurso para ver su ficha técnica.
+            </p>
+          </div>
+          <button type="button" class="section-action" data-view-trigger="directory">
+            Explorar directorio completo →
+          </button>
+        </div>
+
+        <div id="stacks-grid" class="row g-3">
+          <!-- Colecciones inyectadas dinámicamente con DocumentFragment -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 4: NOSOTROS (Identidad, Misión, Visión y Principios)
+         =================================================================== -->
+    <div id="view-about" class="view-panel" hidden>
+      <section class="editorial-page" aria-labelledby="about-heading">
+        <div class="editorial-hero">
+          <p class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Ingeniería en Computación • Programación Web 1
+          </p>
+          <h2 id="about-heading" class="editorial-title">Sobre Nosotros</h2>
+          <p class="editorial-lead">
+            Somos un equipo estudiantil de Ingeniería en Computación apasionado por el software libre, los estándares abiertos y las interfaces rápidas pensadas para desarrolladores reales.
+          </p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-feature-card">
+              <div class="card-body">
+                <span class="info-pill">01 · Misión</span>
+                <h3 class="info-card-title">Curaduría técnica sin ruido</h3>
+                <p class="info-card-desc">
+                  Centralizar herramientas Open Source actuales con sus licencias verificadas, comandos CLI reales y documentación oficial para ahorrar horas de búsqueda a estudiantes y profesionales.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-feature-card">
+              <div class="card-body">
+                <span class="info-pill">02 · Visión</span>
+                <h3 class="info-card-title">Referencia para cada proyecto</h3>
+                <p class="info-card-desc">
+                  Convertir a KERNO en el punto de partida favorito para armar entornos de desarrollo reproducibles mediante scripts listos para Windows, macOS y Linux.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-feature-card">
+              <div class="card-body">
+                <span class="info-pill">03 · Principios</span>
+                <h3 class="info-card-title">Estándares web puros</h3>
+                <p class="info-card-desc">
+                  Priorizamos accesibilidad (WCAG), HTML5 semántico estricto, rendimiento sin dependencias pesadas y diseño responsivo adaptable a cualquier pantalla.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="card about-architecture-card">
+          <div class="card-body">
+            <div class="row g-4 align-items-center">
+              <div class="col-12 col-lg-7">
+                <h3 class="info-card-title mb-2">¿Qué distingue a nuestro equipo?</h3>
+                <p class="info-card-desc mb-3">
+                  Construimos esta plataforma aplicando metodologías de diseño de producto modernas (inspiradas en Raycast Store, GitHub Explore y OpenAlternative) combinadas con los fundamentos sólidos de la materia: HTML5 semántico, CSS3 con variables y animaciones, Bootstrap 5.3 y JavaScript Vanilla modular.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn-hero-primary" data-view-trigger="story">
+                    Conocer nuestra historia →
+                  </button>
+                  <button type="button" class="btn-hero-secondary" data-view-trigger="survey">
+                    Responder encuesta
+                  </button>
+                </div>
+              </div>
+              <div class="col-12 col-lg-5">
+                <dl class="about-facts">
+                  <div class="fact-row">
+                    <dt>Asignatura</dt>
+                    <dd>Programación Web 1</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Carrera</dt>
+                    <dd>Lic. en Ingeniería en Computación</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Stack del Portal</dt>
+                    <dd>HTML5 · CSS3 · Bootstrap 5.3 · JS ES6</dd>
+                  </div>
+                  <div class="fact-row">
+                    <dt>Enfoque</dt>
+                    <dd>100% Open Source &amp; Responsive</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 5: HISTORIA (El porqué hicimos KERNO)
+         =================================================================== -->
+    <div id="view-story" class="view-panel" hidden>
+      <section class="editorial-page" aria-labelledby="story-heading">
+        <div class="editorial-hero">
+          <p class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Origen del Proyecto • El porqué lo hicimos
+          </p>
+          <h2 id="story-heading" class="editorial-title">Nuestra Historia</h2>
+          <p class="editorial-lead">
+            KERNO nació de una frustración cotidiana en el laboratorio y en proyectos reales: configurar un entorno de desarrollo desde cero solía significar abrir veinte pestañas distintas, buscar comandos desactualizados y dudar qué licencia era segura usar.
+          </p>
+        </div>
+
+        <ol class="story-timeline">
+          <li class="timeline-item">
+            <span class="timeline-step" aria-hidden="true">01</span>
+            <article class="card timeline-card">
+              <div class="card-body">
+                <span class="timeline-tag">El Problema Real</span>
+                <h3 class="info-card-title">Información dispersa y pérdida de tiempo</h3>
+                <p class="info-card-desc">
+                  Cada semestre, al iniciar una nueva materia o proyecto en equipo, perdíamos horas decidiendo qué editor, framework, base de datos o herramienta de terminal usar, buscando los comandos correctos para Windows, macOS o Linux.
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-step" aria-hidden="true">02</span>
+            <article class="card timeline-card">
+              <div class="card-body">
+                <span class="timeline-tag">La Idea</span>
+                <h3 class="info-card-title">Un directorio hecho por y para desarrolladores</h3>
+                <p class="info-card-desc">
+                  Decidimos diseñar una herramienta que nosotros mismos usaríamos todos los días: rápida, escaneable en segundos, con búsqueda instantánea (<kbd>⌘K</kbd>), tema oscuro/claro y comandos CLI listos para copiar con un clic.
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-step" aria-hidden="true">03</span>
+            <article class="card timeline-card">
+              <div class="card-body">
+                <span class="timeline-tag">La Evolución</span>
+                <h3 class="info-card-title">De catálogo estático a generador de entornos</h3>
+                <p class="info-card-desc">
+                  No nos conformamos con tarjetas informativas. Añadimos vistas previas interactivas en cada ficha, colecciones de Stacks Curados y el constructor <strong>Mi Stack</strong> capaz de generar y descargar scripts reales (<code>.ps1</code> y <code>.sh</code>) para automatizar la instalación completa.
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-step" aria-hidden="true">04</span>
+            <article class="card timeline-card">
+              <div class="card-body">
+                <span class="timeline-tag">El Propósito Hoy</span>
+                <h3 class="info-card-title">Impulsar la cultura Open Source en el aula</h3>
+                <p class="info-card-desc">
+                  Creemos que conocer las licencias abiertas (MIT, Apache 2.0, GPL) y dominar herramientas libres forma mejores ingenieros. KERNO es nuestra contribución práctica para compartir ese conocimiento.
+                </p>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 6: ENCUESTA DE SATISFACCIÓN AL CLIENTE
+         =================================================================== -->
+    <div id="view-survey" class="view-panel" hidden>
+      <section class="editorial-page" aria-labelledby="survey-heading">
+        <div class="editorial-hero">
+          <p class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Mejora Continua • Feedback en Vivo
+          </p>
+          <h2 id="survey-heading" class="editorial-title">Encuesta de Satisfacción</h2>
+          <p class="editorial-lead">
+            Tu opinión nos ayuda a perfeccionar la experiencia de KERNO. Evalúa el diseño, la utilidad y la navegación; las métricas se actualizan al instante.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <!-- Formulario validado con Bootstrap 5 -->
+          <div class="col-12 col-lg-7">
+            <div class="card survey-card">
+              <div class="card-body p-4">
+                <h3 class="info-card-title mb-3">Cuéntanos tu experiencia</h3>
+                <form id="survey-form" class="needs-validation d-flex flex-column gap-3" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                      <label for="survey-name" class="form-label small fw-semibold">Nombre o alias</label>
+                      <input type="text" id="survey-name" class="form-control custom-input" placeholder="Ej. Ana López" required minlength="2">
+                      <div class="invalid-feedback">Ingresa tu nombre (mínimo 2 caracteres).</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="survey-role" class="form-label small fw-semibold">Perfil</label>
+                      <select id="survey-role" class="form-select custom-input" required>
+                        <option value="" selected disabled>Seleccionar perfil...</option>
+                        <option value="Estudiante de Ingeniería">Estudiante de Ingeniería</option>
+                        <option value="Docente / Evaluador">Docente / Evaluador</option>
+                        <option value="Desarrollador Frontend/Backend">Desarrollador Frontend/Backend</option>
+                        <option value="Entusiasta Open Source">Entusiasta Open Source</option>
+                      </select>
+                      <div class="invalid-feedback">Selecciona tu perfil.</div>
+                    </div>
+                  </div>
+
+                  <!-- Calificación general por estrellas -->
+                  <fieldset class="survey-rating-fieldset">
+                    <legend class="form-label small fw-semibold mb-2">Calificación general del portal</legend>
+                    <div id="star-rating-group" class="star-rating-group" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+                      <button type="button" class="rating-star-btn" data-rating="1" aria-label="1 estrella" aria-checked="false" role="radio">★</button>
+                      <button type="button" class="rating-star-btn" data-rating="2" aria-label="2 estrellas" aria-checked="false" role="radio">★</button>
+                      <button type="button" class="rating-star-btn" data-rating="3" aria-label="3 estrellas" aria-checked="false" role="radio">★</button>
+                      <button type="button" class="rating-star-btn" data-rating="4" aria-label="4 estrellas" aria-checked="false" role="radio">★</button>
+                      <button type="button" class="rating-star-btn is-selected" data-rating="5" aria-label="5 estrellas" aria-checked="true" role="radio">★</button>
+                      <span id="star-rating-label" class="rating-label">5 / 5 — Excelente</span>
+                    </div>
+                  </fieldset>
+
+                  <!-- Aspectos específicos -->
+                  <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                      <label for="survey-favorite" class="form-label small fw-semibold">¿Qué función te pareció más útil?</label>
+                      <select id="survey-favorite" class="form-select custom-input" required>
+                        <option value="" selected disabled>Elige una opción...</option>
+                        <option value="Constructor Mi Stack (.ps1 / .sh)">Constructor Mi Stack (.ps1 / .sh)</option>
+                        <option value="Modal editorial con mockups UI">Modal editorial con mockups UI</option>
+                        <option value="Filtros rápidos y búsqueda ⌘K">Filtros rápidos y búsqueda ⌘K</option>
+                        <option value="Cambio de tema Claro / Oscuro">Cambio de tema Claro / Oscuro</option>
+                      </select>
+                      <div class="invalid-feedback">Selecciona una función destacada.</div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="survey-recommend" class="form-label small fw-semibold">¿Recomendarías KERNO?</label>
+                      <select id="survey-recommend" class="form-select custom-input" required>
+                        <option value="Definitivamente sí" selected>Definitivamente sí</option>
+                        <option value="Probablemente sí">Probablemente sí</option>
+                        <option value="Necesita mejoras">Necesita mejoras</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="survey-comments" class="form-label small fw-semibold">Comentarios o sugerencias de mejora</label>
+                    <textarea id="survey-comments" class="form-control custom-input" rows="3" placeholder="¿Qué te gustó más o qué herramienta te gustaría ver pronto?" required minlength="8"></textarea>
+                    <div class="invalid-feedback">Por favor comparte un breve comentario (mínimo 8 caracteres).</div>
+                  </div>
+
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-1">
+                    <span class="small text-secondary-custom">Las respuestas se guardan localmente para demostración.</span>
+                    <button type="submit" class="btn-hero-primary">
+                      Enviar evaluación →
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel de resultados en vivo -->
+          <div class="col-12 col-lg-5">
+            <div class="card survey-summary-card mb-3">
+              <div class="card-body p-4">
+                <h3 class="modal-section-title mb-3">Índice de satisfacción en vivo</h3>
+                <div class="survey-score-row">
+                  <span id="survey-avg-score" class="survey-big-score">4.9</span>
+                  <div>
+                    <div class="survey-avg-stars" aria-hidden="true">★★★★★</div>
+                    <p id="survey-total-responses" class="mb-0 small text-secondary-custom">Basado en 3 evaluaciones</p>
+                  </div>
+                </div>
+
+                <div class="survey-bars mt-3">
+                  <div class="survey-bar-row">
+                    <span>Diseño y legibilidad</span>
+                    <div class="progress survey-progress" role="progressbar" aria-label="Diseño y legibilidad" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar survey-progress-fill w-96"></div>
+                    </div>
+                  </div>
+                  <div class="survey-bar-row">
+                    <span>Utilidad técnica (CLI / Stack)</span>
+                    <div class="progress survey-progress" role="progressbar" aria-label="Utilidad técnica" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar survey-progress-fill w-98"></div>
+                    </div>
+                  </div>
+                  <div class="survey-bar-row">
+                    <span>Navegación responsiva</span>
+                    <div class="progress survey-progress" role="progressbar" aria-label="Navegación responsiva" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar survey-progress-fill w-94"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card survey-summary-card">
+              <div class="card-body p-4">
+                <h3 class="modal-section-title mb-3">Opiniones recientes</h3>
+                <ul id="survey-recent-list" class="survey-recent-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Editorial de Producto (Bootstrap 5 Modal personalizado estilo Raycast Store) -->
+  <aside
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable product-modal-dialog">
+      <div class="modal-content product-modal-content">
+        <!-- 1. Cabecera Visual (Banner de Portada) -->
+        <header id="modal-banner" class="modal-banner">
+          <div class="modal-banner-pattern" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-bs-dismiss="modal"
+            aria-label="Cerrar ficha de herramienta"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+
+          <div class="modal-banner-content">
+            <div class="modal-identity">
+              <div id="drawer-icon" class="tool-icon modal-logo" aria-hidden="true"></div>
+              <div class="modal-title-block">
+                <div class="modal-title-row">
+                  <h2 id="drawer-title" class="modal-title"></h2>
+                  <span id="drawer-version" class="modal-version-badge"></span>
+                </div>
+                <div class="modal-meta-row">
+                  <span id="drawer-category" class="modal-meta-chip"></span>
+                  <span id="drawer-license" class="modal-meta-chip modal-meta-mono"></span>
+                  <span id="drawer-stars" class="modal-meta-chip modal-meta-mono"></span>
+                  <span id="drawer-language" class="modal-meta-chip"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-banner-actions">
+              <a id="drawer-docs-link" class="modal-btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+                Visitar Documentación Oficial ↗
+              </a>
+              <a id="drawer-repo-link" class="modal-btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+                Ver Repositorio en GitHub ↗
+              </a>
+              <button type="button" id="modal-stack-toggle" class="modal-btn-stack">
+                + Agregar a Mi Stack
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="modal-body product-modal-body" id="modal-scroll-body">
+          <!-- 2. Vista Previa Gráfica (UI Preview / Mockup) -->
+          <section class="modal-section" aria-label="Vista previa visual de la herramienta">
+            <div class="modal-section-head">
+              <h3 class="modal-section-title">Vista previa en uso</h3>
+              <span id="drawer-preview-caption" class="modal-preview-caption"></span>
+            </div>
+            <div id="drawer-mockup" class="ui-mockup-frame" role="img" aria-label=""></div>
+          </section>
+
+          <!-- Descripción editorial -->
+          <section class="modal-section" aria-label="Descripción técnica">
+            <h3 class="modal-section-title">Resumen técnico</h3>
+            <p id="drawer-description" class="modal-description"></p>
+          </section>
+
+          <!-- 3. Bloque de instalación rápida con selector de gestor de paquetes -->
+          <section class="modal-section" aria-label="Instalación rápida">
+            <div class="modal-install-header">
+              <h3 class="modal-section-title">Instalación rápida</h3>
+              <div id="drawer-pm-tabs" class="pm-tabs" role="tablist" aria-label="Gestor de paquetes"></div>
+            </div>
+            <div class="tool-cmd tool-cmd-modal">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <code id="drawer-cmd-text" class="cmd-code"></code>
+              <button
+                type="button"
+                id="drawer-copy-btn"
+                class="cmd-copy-btn"
+                aria-label="Copiar comando de instalación"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Características clave + Casos de uso ideales (Bootstrap Grid) -->
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <section class="modal-info-card h-100" aria-label="Por qué usarla en ingeniería">
+                <h3 class="modal-section-title">Por qué usarla en ingeniería</h3>
+                <ul id="drawer-highlights" class="modal-bullet-list"></ul>
+              </section>
+            </div>
+            <div class="col-12 col-md-6">
+              <section class="modal-info-card h-100" aria-label="Casos de uso ideales">
+                <h3 class="modal-section-title">Casos de uso ideales</h3>
+                <ul id="drawer-use-cases" class="modal-bullet-list modal-use-cases"></ul>
+              </section>
+            </div>
+          </div>
+
+          <!-- Etiquetas -->
+          <section class="modal-section" aria-label="Etiquetas tecnológicas">
+            <h3 class="modal-section-title">Etiquetas</h3>
+            <ul id="drawer-tags" class="drawer-tags"></ul>
+          </section>
+
+          <!-- Herramientas similares en esta categoría -->
+          <section class="modal-section modal-similar-section" aria-label="Herramientas similares en esta categoría">
+            <h3 class="modal-section-title">Herramientas similares en esta categoría</h3>
+            <div id="drawer-similar" class="row g-2"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal Formulario: Sugerir herramienta Open Source (Validación Bootstrap 5) -->
+  <aside
+    class="modal fade"
+    id="suggestModal"
+    tabindex="-1"
+    aria-labelledby="suggest-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content product-modal-content">
+        <div class="modal-header suggest-modal-header">
+          <div>
+            <h2 id="suggest-modal-title" class="modal-title fs-5">Sugerir herramienta Open Source</h2>
+            <p class="mb-0 small text-secondary-custom">Se agregará temporalmente al directorio para probarla en vivo.</p>
+          </div>
+          <button type="button" class="modal-close-btn position-static" data-bs-dismiss="modal" aria-label="Cerrar formulario">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="suggest-form" class="needs-validation" novalidate>
+          <div class="modal-body d-flex flex-column gap-3">
+            <div>
+              <label for="suggest-name" class="form-label small fw-semibold">Nombre de la herramienta</label>
+              <input type="text" id="suggest-name" class="form-control custom-input" placeholder="Ej. Bun, Caddy, Redis..." required minlength="2">
+              <div class="invalid-feedback">Ingresa un nombre válido (mínimo 2 caracteres).</div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-12 col-sm-6">
+                <label for="suggest-category" class="form-label small fw-semibold">Categoría</label>
+                <select id="suggest-category" class="form-select custom-input" required>
+                  <option value="" selected disabled>Seleccionar...</option>
+                  <option value="Editores &amp; IDEs">Editores &amp; IDEs</option>
+                  <option value="Frontend &amp; UI">Frontend &amp; UI</option>
+                  <option value="Backend &amp; APIs">Backend &amp; APIs</option>
+                  <option value="Bases de Datos">Bases de Datos</option>
+                  <option value="DevOps &amp; CLI">DevOps &amp; CLI</option>
+                </select>
+                <div class="invalid-feedback">Selecciona una categoría.</div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="suggest-license" class="form-label small fw-semibold">Licencia</label>
+                <select id="suggest-license" class="form-select custom-input" required>
+                  <option value="MIT" selected>MIT</option>
+                  <option value="Apache 2.0">Apache 2.0</option>
+                  <option value="GPL-3.0">GPL-3.0</option>
+                  <option value="MPL-2.0">MPL-2.0</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="suggest-cmd" class="form-label small fw-semibold">Comando de instalación CLI</label>
+              <input type="text" id="suggest-cmd" class="form-control custom-input font-monospace" placeholder="Ej. curl -fsSL https://bun.sh/install | bash" required minlength="4">
+              <div class="invalid-feedback">Incluye un comando de instalación válido.</div>
+            </div>
+
+            <div>
+              <label for="suggest-url" class="form-label small fw-semibold">URL de documentación oficial</label>
+              <input type="url" id="suggest-url" class="form-control custom-input" placeholder="https://ejemplo.dev/docs" required>
+              <div class="invalid-feedback">Ingresa una URL válida que inicie con https://.</div>
+            </div>
+
+            <div>
+              <label for="suggest-desc" class="form-label small fw-semibold">Descripción técnica breve</label>
+              <textarea id="suggest-desc" class="form-control custom-input" rows="2" placeholder="Describe qué problema técnico resuelve..." required minlength="12"></textarea>
+              <div class="invalid-feedback">Agrega una descripción breve (mínimo 12 caracteres).</div>
+            </div>
+          </div>
+
+          <div class="modal-footer suggest-modal-footer">
+            <button type="button" class="modal-btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="modal-btn-primary">Agregar al directorio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Offcanvas Bootstrap 5: Constructor "Mi Stack" + Generador de Script (.ps1 / .sh) -->
+  <aside
+    class="offcanvas offcanvas-end custom-offcanvas"
+    tabindex="-1"
+    id="stackOffcanvas"
+    aria-labelledby="stackOffcanvasLabel"
+  >
+    <div class="offcanvas-header custom-offcanvas-header">
+      <div>
+        <h2 class="offcanvas-title fs-5 fw-bold mb-0" id="stackOffcanvasLabel">Mi Stack Personal</h2>
+        <p id="stack-offcanvas-subtitle" class="mb-0 small text-secondary-custom">
+          0 herramientas seleccionadas
+        </p>
+      </div>
+      <button type="button" class="modal-close-btn position-static" data-bs-dismiss="offcanvas" aria-label="Cerrar Mi Stack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="offcanvas-body custom-offcanvas-body">
+      <!-- Estado vacío del stack -->
+      <div id="stack-empty" class="stack-empty-box">
+        <p class="stack-empty-title">Tu stack está vacío</p>
+        <p class="stack-empty-desc">
+          Agrega herramientas con el botón <strong>+ Stack</strong> desde cualquier tarjeta o carga un preset listo para probar el generador de scripts.
+        </p>
+        <button type="button" id="load-preset-stack-btn" class="modal-btn-primary w-100">
+          Cargar Stack Full-Stack Moderno
+        </button>
+      </div>
+
+      <!-- Contenido activo del stack -->
+      <div id="stack-active-content" class="stack-active-content" hidden>
+        <section aria-label="Herramientas en tu stack">
+          <div class="modal-section-head mb-2">
+            <h3 class="modal-section-title">Herramientas elegidas</h3>
+            <button type="button" id="clear-stack-btn" class="reset-link">Vaciar</button>
+          </div>
+          <ul id="stack-items-list" class="stack-items-list"></ul>
+        </section>
+
+        <section class="stack-script-section" aria-label="Generador de script de instalación">
+          <div class="modal-install-header mb-2">
+            <h3 class="modal-section-title">Script instalable</h3>
+            <div id="os-tabs" class="pm-tabs" role="tablist" aria-label="Sistema operativo destino">
+              <button type="button" class="pm-tab is-active" role="tab" aria-selected="true" data-os="windows">Windows (.ps1)</button>
+              <button type="button" class="pm-tab" role="tab" aria-selected="false" data-os="macos">macOS (.sh)</button>
+              <button type="button" class="pm-tab" role="tab" aria-selected="false" data-os="linux">Linux (.sh)</button>
+            </div>
+          </div>
+
+          <div class="stack-terminal">
+            <div class="stack-terminal-head">
+              <span id="stack-script-filename" class="stack-filename">setup-kerno.ps1</span>
+              <span id="stack-script-lines" class="stack-lines">0 comandos</span>
+            </div>
+            <pre id="stack-script-preview" class="stack-script-code"></pre>
+          </div>
+
+          <div class="stack-script-actions">
+            <button type="button" id="copy-stack-script-btn" class="modal-btn-secondary flex-fill">
+              Copiar script
+            </button>
+            <button type="button" id="download-stack-script-btn" class="modal-btn-primary flex-fill">
+              Descargar archivo ↓
+            </button>
+          </div>
+
+          <button type="button" id="share-stack-btn" class="stack-share-btn">
+            Copiar enlace compartible de Mi Stack ↗
+          </button>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de confirmación (Bootstrap 5 Toast) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="action-toast" class="toast custom-toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="action-toast-body" class="toast-body">Acción completada.</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar notificación"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer compacto -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-xxl footer-inner">
+      <p class="footer-meta">
+        <strong>KERNO</strong> — Portal técnico Open Source construido con HTML5, CSS3, Bootstrap 5.3 y JavaScript Vanilla. Licencias verificadas (MIT, Apache 2.0, GPL, MPL).
+      </p>
+      <nav class="footer-links" aria-label="Enlaces externos de referencia">
+        <a href="https://github.com/topics/open-source" target="_blank" rel="noopener noreferrer">
+          GitHub Open Source ↗
+        </a>
+        <a href="https://opensource.org/licenses" target="_blank" rel="noopener noreferrer">
+          Licencias OSI ↗
+        </a>
+        <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">
+          MDN Docs ↗
+        </a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
