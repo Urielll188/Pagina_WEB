@@ -1,9 +1,5 @@
 "use strict";
 
-/**
- * KERNO — Lógica modular SPA + Bootstrap 5.3 (Modal, Tooltips, Toast, Validación)
- * Vanilla JS puro sin dependencias adicionales a Bootstrap 5.
- */
 (() => {
   const tools =
     typeof TOOLS_DATA !== "undefined" && Array.isArray(TOOLS_DATA)
@@ -81,7 +77,7 @@
     themeToggle: document.getElementById("theme-toggle"),
     themeLabel: document.querySelector("#theme-toggle .theme-label"),
     navbarCollapse: document.getElementById("primaryNavbar"),
-    // Navegación y vistas
+    
     navLinks: Array.from(document.querySelectorAll(".primary-nav .nav-link")),
     viewTriggers: Array.from(document.querySelectorAll("[data-view-trigger]")),
     filterBar: document.getElementById("filter-bar"),
@@ -94,12 +90,12 @@
       story: document.getElementById("view-story"),
       survey: document.getElementById("view-survey")
     },
-    // Hero tabs & accesos rápidos
+    
     codeTabs: Array.from(document.querySelectorAll("[data-code-tab]")),
     codePanes: Array.from(document.querySelectorAll("[data-code-pane]")),
     quickCatCards: Array.from(document.querySelectorAll("[data-jump-category]")),
     quickCatCounts: Array.from(document.querySelectorAll("[data-cat-count]")),
-    // Filtros y catálogo
+    
     categoryPills: Array.from(document.querySelectorAll(".category-pill")),
     sortSelect: document.getElementById("sort-select"),
     licenseSelect: document.getElementById("license-select"),
@@ -120,9 +116,9 @@
     carouselThumbs: document.getElementById("carousel-thumbs"),
     toolsGrid: document.getElementById("tools-grid"),
     emptyState: document.getElementById("empty-state"),
-    // Stacks
+    
     stacksGrid: document.getElementById("stacks-grid"),
-    // Modal editorial de producto (Bootstrap 5 Modal)
+    
     detailModalEl: document.getElementById("detailModal"),
     modalScrollBody: document.getElementById("modal-scroll-body"),
     modalBanner: document.getElementById("modal-banner"),
@@ -146,7 +142,7 @@
     drawerDocsLink: document.getElementById("drawer-docs-link"),
     drawerRepoLink: document.getElementById("drawer-repo-link"),
     modalStackToggle: document.getElementById("modal-stack-toggle"),
-    // Constructor "Mi Stack" (Bootstrap 5 Offcanvas)
+    
     stackOffcanvasEl: document.getElementById("stackOffcanvas"),
     stackBadgeCount: document.getElementById("stack-badge-count"),
     stackOffcanvasSubtitle: document.getElementById("stack-offcanvas-subtitle"),
@@ -162,7 +158,7 @@
     shareStackBtn: document.getElementById("share-stack-btn"),
     clearStackBtn: document.getElementById("clear-stack-btn"),
     loadPresetStackBtn: document.getElementById("load-preset-stack-btn"),
-    // Modal formulario sugerir herramienta + Toast
+    
     suggestModalEl: document.getElementById("suggestModal"),
     suggestForm: document.getElementById("suggest-form"),
     suggestName: document.getElementById("suggest-name"),
@@ -171,7 +167,7 @@
     suggestCmd: document.getElementById("suggest-cmd"),
     suggestUrl: document.getElementById("suggest-url"),
     suggestDesc: document.getElementById("suggest-desc"),
-    // Encuesta de satisfacción
+    
     surveyForm: document.getElementById("survey-form"),
     surveyName: document.getElementById("survey-name"),
     surveyRole: document.getElementById("survey-role"),
@@ -198,9 +194,7 @@
 
   const copyTimers = new WeakMap();
 
-  /* =========================================================================
-     Utilidades y Helpers de Bootstrap 5
-     ========================================================================= */
+  
 
   function hasBootstrap() {
     return typeof window.bootstrap !== "undefined";

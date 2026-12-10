@@ -6,16 +6,13 @@
   <meta name="description" content="KERNO: portal curado de herramientas Open Source, stacks recomendados y referencia CLI para desarrolladores e Ingeniería en Computación.">
   <title>KERNO — Portal de Herramientas Open Source</title>
   <link rel="icon" type="image/svg+xml" href="img/kerno-logo.svg">
-  <!-- Bootstrap 5.3.3 CSS -->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
     crossorigin="anonymous"
   >
-  <!-- Hoja de estilos personalizada (sobrescribe y eleva Bootstrap) -->
   <link rel="stylesheet" href="css/styles.css">
-  <!-- Bootstrap 5.3.3 Bundle (Popper + Modal + Collapse + Tooltips + Toast) -->
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -28,7 +25,6 @@
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-  <!-- Header con Bootstrap Navbar responsiva y fija -->
   <header class="site-header sticky-top" role="banner">
     <nav class="navbar navbar-expand-xl py-0 h-100" aria-label="Navegación principal">
       <div class="container-xxl header-container">
@@ -159,7 +155,6 @@
     </nav>
   </header>
 
-  <!-- Barra de filtros fija (visible en la vista Directorio Completo) -->
   <nav id="filter-bar" class="filter-bar" aria-label="Filtros y ordenación del catálogo" hidden>
     <div class="container-xxl filter-bar-inner">
       <ul class="category-pills" role="list" aria-label="Categorías tecnológicas">
@@ -221,18 +216,12 @@
     </div>
   </nav>
 
-  <!-- Contenido principal con Bootstrap Grid -->
   <main id="main-content" class="container-xxl main-content" tabindex="-1">
-    <!-- ===================================================================
-         VISTA 1: INICIO (Landing Page Visual)
-         =================================================================== -->
     <div id="view-home" class="view-panel">
-      <!-- Hero Panorámico Equilibrado (2 columnas sobre malla abierta) -->
       <section class="hero hero-split" aria-labelledby="hero-title">
         <div class="hero-mesh" aria-hidden="true"></div>
 
         <div class="row g-5 align-items-center hero-split-row">
-          <!-- Columna Izquierda: Bienvenida y Acciones -->
           <div class="col-12 col-lg-6">
             <div class="hero-copy-split">
               <p class="hero-badge">
@@ -270,7 +259,6 @@
             </div>
           </div>
 
-          <!-- Columna Derecha: Bento Visual (Terminal + 2 tarjetas rápidas) -->
           <div class="col-12 col-lg-6">
             <div class="hero-bento" aria-label="Vista previa interactiva de KERNO">
               <div class="code-window">
@@ -367,7 +355,6 @@
         </div>
       </section>
 
-      <!-- Herramientas Destacadas (Bootstrap Grid + Cards personalizadas) -->
       <section class="home-section" aria-labelledby="featured-heading">
         <div class="section-header">
           <div>
@@ -380,7 +367,6 @@
         </div>
 
         <div class="row g-3">
-          <!-- Destacada 1: Neovim -->
           <div class="col-12 col-md-6 col-lg-4">
             <article class="card h-100 featured-card featured-neovim">
               <div class="featured-cover" aria-hidden="true">
@@ -416,7 +402,6 @@
             </article>
           </div>
 
-          <!-- Destacada 2: Vite -->
           <div class="col-12 col-md-6 col-lg-4">
             <article class="card h-100 featured-card featured-vite">
               <div class="featured-cover" aria-hidden="true">
@@ -453,7 +438,6 @@
             </article>
           </div>
 
-          <!-- Destacada 3: Docker -->
           <div class="col-12 col-md-12 col-lg-4">
             <article class="card h-100 featured-card featured-docker">
               <div class="featured-cover" aria-hidden="true">
@@ -493,7 +477,6 @@
         </div>
       </section>
 
-      <!-- Accesos Rápidos por Categoría (Bootstrap Grid: row-cols responsive) -->
       <section class="home-section" aria-labelledby="quick-cats-heading">
         <div class="section-header">
           <div>
@@ -574,9 +557,6 @@
       </section>
     </div>
 
-    <!-- ===================================================================
-         VISTA 2: DIRECTORIO COMPLETO (Bootstrap Grid de Cards)
-         =================================================================== -->
     <div id="view-directory" class="view-panel" hidden>
       <section class="catalog-section" aria-label="Catálogo de herramientas Open Source">
         <div class="catalog-meta">
@@ -611,14 +591,12 @@
           </div>
         </div>
 
-        <!-- Modo 1: Carrusel Showcase (Izquierda info / Derecha visual) -->
         <div id="tools-carousel" class="tool-carousel" aria-roledescription="carousel" aria-label="Carrusel de herramientas">
           <div id="carousel-stage" class="carousel-stage">
             <div class="row g-4 align-items-center">
               <div class="col-12 col-lg-6">
                 <div id="carousel-info" class="carousel-info">
-                  <!-- Información de la herramienta activa -->
-                </div>
+                  </div>
               </div>
               <div class="col-12 col-lg-6">
                 <div class="carousel-visual-wrap">
@@ -645,14 +623,11 @@
           </div>
 
           <div id="carousel-thumbs" class="carousel-thumbs" role="tablist" aria-label="Seleccionar herramienta en el carrusel">
-            <!-- Píldoras rápidas inyectadas dinámicamente -->
-          </div>
+            </div>
         </div>
 
-        <!-- Modo 2: Cuadrícula minimalista -->
         <div id="tools-grid" class="row g-4" aria-live="polite" hidden>
-          <!-- Columnas Bootstrap + <article class="card tool-card"> inyectadas con DocumentFragment -->
-        </div>
+          </div>
 
         <div id="empty-state" class="empty-state" role="status" aria-live="polite" hidden>
           <h3 class="empty-state-title">Sin coincidencias en el catálogo</h3>
@@ -666,9 +641,6 @@
       </section>
     </div>
 
-    <!-- ===================================================================
-         VISTA 3: STACKS CURADOS (Bootstrap Grid de colecciones)
-         =================================================================== -->
     <div id="view-stacks" class="view-panel" hidden>
       <section class="stacks-section" aria-labelledby="stacks-heading">
         <div class="section-header">
@@ -684,14 +656,10 @@
         </div>
 
         <div id="stacks-grid" class="row g-3">
-          <!-- Colecciones inyectadas dinámicamente con DocumentFragment -->
-        </div>
+          </div>
       </section>
     </div>
 
-    <!-- ===================================================================
-         VISTA 4: NOSOTROS (Identidad, Misión, Visión y Principios)
-         =================================================================== -->
     <div id="view-about" class="view-panel" hidden>
       <section class="editorial-page" aria-labelledby="about-heading">
         <div class="editorial-hero">
@@ -786,9 +754,6 @@
       </section>
     </div>
 
-    <!-- ===================================================================
-         VISTA 5: HISTORIA (El porqué hicimos KERNO)
-         =================================================================== -->
     <div id="view-story" class="view-panel" hidden>
       <section class="editorial-page" aria-labelledby="story-heading">
         <div class="editorial-hero">
@@ -858,9 +823,6 @@
       </section>
     </div>
 
-    <!-- ===================================================================
-         VISTA 6: ENCUESTA DE SATISFACCIÓN AL CLIENTE
-         =================================================================== -->
     <div id="view-survey" class="view-panel" hidden>
       <section class="editorial-page" aria-labelledby="survey-heading">
         <div class="editorial-hero">
@@ -875,7 +837,6 @@
         </div>
 
         <div class="row g-4 align-items-start">
-          <!-- Formulario validado con Bootstrap 5 -->
           <div class="col-12 col-lg-7">
             <div class="card survey-card">
               <div class="card-body p-4">
@@ -900,7 +861,6 @@
                     </div>
                   </div>
 
-                  <!-- Calificación general por estrellas -->
                   <fieldset class="survey-rating-fieldset">
                     <legend class="form-label small fw-semibold mb-2">Calificación general del portal</legend>
                     <div id="star-rating-group" class="star-rating-group" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
@@ -913,7 +873,6 @@
                     </div>
                   </fieldset>
 
-                  <!-- Aspectos específicos -->
                   <div class="row g-3">
                     <div class="col-12 col-sm-6">
                       <label for="survey-favorite" class="form-label small fw-semibold">¿Qué función te pareció más útil?</label>
@@ -954,7 +913,6 @@
             </div>
           </div>
 
-          <!-- Panel de resultados en vivo -->
           <div class="col-12 col-lg-5">
             <div class="card survey-summary-card mb-3">
               <div class="card-body p-4">
@@ -1002,7 +960,6 @@
     </div>
   </main>
 
-  <!-- Modal Editorial de Producto (Bootstrap 5 Modal personalizado estilo Raycast Store) -->
   <aside
     class="modal fade"
     id="detailModal"
@@ -1012,7 +969,6 @@
   >
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable product-modal-dialog">
       <div class="modal-content product-modal-content">
-        <!-- 1. Cabecera Visual (Banner de Portada) -->
         <header id="modal-banner" class="modal-banner">
           <div class="modal-banner-pattern" aria-hidden="true"></div>
           <button
@@ -1058,7 +1014,6 @@
         </header>
 
         <div class="modal-body product-modal-body" id="modal-scroll-body">
-          <!-- 2. Vista Previa Gráfica (UI Preview / Mockup) -->
           <section class="modal-section" aria-label="Vista previa visual de la herramienta">
             <div class="modal-section-head">
               <h3 class="modal-section-title">Vista previa en uso</h3>
@@ -1067,13 +1022,11 @@
             <div id="drawer-mockup" class="ui-mockup-frame" role="img" aria-label=""></div>
           </section>
 
-          <!-- Descripción editorial -->
           <section class="modal-section" aria-label="Descripción técnica">
             <h3 class="modal-section-title">Resumen técnico</h3>
             <p id="drawer-description" class="modal-description"></p>
           </section>
 
-          <!-- 3. Bloque de instalación rápida con selector de gestor de paquetes -->
           <section class="modal-section" aria-label="Instalación rápida">
             <div class="modal-install-header">
               <h3 class="modal-section-title">Instalación rápida</h3>
@@ -1096,7 +1049,6 @@
             </div>
           </section>
 
-          <!-- Características clave + Casos de uso ideales (Bootstrap Grid) -->
           <div class="row g-3">
             <div class="col-12 col-md-6">
               <section class="modal-info-card h-100" aria-label="Por qué usarla en ingeniería">
@@ -1112,13 +1064,11 @@
             </div>
           </div>
 
-          <!-- Etiquetas -->
           <section class="modal-section" aria-label="Etiquetas tecnológicas">
             <h3 class="modal-section-title">Etiquetas</h3>
             <ul id="drawer-tags" class="drawer-tags"></ul>
           </section>
 
-          <!-- Herramientas similares en esta categoría -->
           <section class="modal-section modal-similar-section" aria-label="Herramientas similares en esta categoría">
             <h3 class="modal-section-title">Herramientas similares en esta categoría</h3>
             <div id="drawer-similar" class="row g-2"></div>
@@ -1128,7 +1078,6 @@
     </div>
   </aside>
 
-  <!-- Modal Formulario: Sugerir herramienta Open Source (Validación Bootstrap 5) -->
   <aside
     class="modal fade"
     id="suggestModal"
@@ -1211,7 +1160,6 @@
     </div>
   </aside>
 
-  <!-- Offcanvas Bootstrap 5: Constructor "Mi Stack" + Generador de Script (.ps1 / .sh) -->
   <aside
     class="offcanvas offcanvas-end custom-offcanvas"
     tabindex="-1"
@@ -1233,7 +1181,6 @@
     </div>
 
     <div class="offcanvas-body custom-offcanvas-body">
-      <!-- Estado vacío del stack -->
       <div id="stack-empty" class="stack-empty-box">
         <p class="stack-empty-title">Tu stack está vacío</p>
         <p class="stack-empty-desc">
@@ -1244,7 +1191,6 @@
         </button>
       </div>
 
-      <!-- Contenido activo del stack -->
       <div id="stack-active-content" class="stack-active-content" hidden>
         <section aria-label="Herramientas en tu stack">
           <div class="modal-section-head mb-2">
@@ -1289,7 +1235,6 @@
     </div>
   </aside>
 
-  <!-- Toast de confirmación (Bootstrap 5 Toast) -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
     <div id="action-toast" class="toast custom-toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
       <div class="d-flex">
@@ -1299,7 +1244,6 @@
     </div>
   </div>
 
-  <!-- Footer compacto -->
   <footer class="site-footer" role="contentinfo">
     <div class="container-xxl footer-inner">
       <p class="footer-meta">

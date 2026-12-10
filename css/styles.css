@@ -1,13 +1,7 @@
-/* ==========================================================================
-   KERNO — Estilo OpenAlternative / Raycast Store / GitHub Explore
-   Soporte nativo Light Mode editorial y GitHub Dark Mode
-   ========================================================================== */
-
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* GitHub Dark Palette */
   --bg-page: #0d1117;
   --bg-surface: #161b22;
   --bg-surface-hover: #1c2128;
@@ -42,11 +36,9 @@
   --shadow-card-hover: 0 8px 24px rgba(1, 4, 9, 0.55);
   --shadow-drawer: -12px 0 36px rgba(1, 4, 9, 0.6);
 
-  /* Tipografía */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Dimensiones */
   --header-height: 60px;
   --container-max: 1360px;
   --radius-sm: 6px;
@@ -58,7 +50,6 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Editorial Documentation Light Palette */
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
   --bg-surface-hover: #f1f5f9;
@@ -93,10 +84,6 @@
   --shadow-card-hover: 0 8px 20px rgba(15, 23, 42, 0.08);
   --shadow-drawer: -12px 0 32px rgba(15, 23, 42, 0.16);
 }
-
-/* ==========================================================================
-   Reset mínimo y base accesible
-   ========================================================================== */
 
 *,
 *::before,
@@ -187,10 +174,6 @@ select {
   top: 0.75rem;
 }
 
-/* ==========================================================================
-   1. Header compacto con Bootstrap Navbar (min-height: 60px)
-   ========================================================================== */
-
 .site-header {
   z-index: 1030;
   min-height: var(--header-height);
@@ -268,7 +251,6 @@ select {
   font-weight: 600;
 }
 
-/* Navegación principal (Bootstrap navbar-nav personalizado) */
 .primary-nav {
   gap: 0.25rem;
 }
@@ -322,7 +304,6 @@ select {
   color: #ffffff;
 }
 
-/* Buscador rápido */
 .header-search {
   flex: 1;
   max-width: 290px;
@@ -381,7 +362,6 @@ select {
   pointer-events: none;
 }
 
-/* Botón alternar tema Claro / Oscuro */
 .header-actions {
   display: flex;
   align-items: center;
@@ -410,7 +390,6 @@ select {
   background-color: var(--bg-surface-hover);
 }
 
-/* Muestra sol en modo oscuro (para cambiar a claro) y luna en modo claro */
 [data-theme="dark"] .theme-toggle .icon-moon {
   display: none;
 }
@@ -418,10 +397,6 @@ select {
 [data-theme="light"] .theme-toggle .icon-sun {
   display: none;
 }
-
-/* ==========================================================================
-   2. Barra de navegación de filtros fija (sticky debajo del header)
-   ========================================================================== */
 
 .filter-bar {
   position: sticky;
@@ -502,7 +477,6 @@ select {
   color: var(--pill-active-text);
 }
 
-/* Selectores compactos de orden y licencia */
 .filter-controls {
   display: flex;
   align-items: center;
@@ -548,10 +522,6 @@ select {
   outline: none;
   border-color: var(--accent);
 }
-
-/* ==========================================================================
-   3. Contenido principal y rejilla compacta de alta densidad
-   ========================================================================== */
 
 .main-content {
   width: 100%;
@@ -611,14 +581,12 @@ select {
   color: var(--accent);
 }
 
-/* Rejilla flexible de tarjetas compactas */
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 1rem;
 }
 
-/* Tarjeta compacta de alta densidad (<article class="tool-card">) */
 .tool-card {
   display: flex;
   flex-direction: column;
@@ -647,7 +615,6 @@ select {
   border-color: var(--accent);
 }
 
-/* Fila superior: Ícono 32px + Título/Licencia + Estrellas GitHub */
 .tool-card-top {
   display: flex;
   align-items: center;
@@ -734,7 +701,6 @@ select {
   line-height: 1;
 }
 
-/* Descripción técnica: máximo 2 líneas */
 .tool-description {
   margin: 0;
   font-size: 0.83rem;
@@ -747,7 +713,6 @@ select {
   overflow: hidden;
 }
 
-/* Mini-caja estilo terminal para comando de instalación */
 .tool-cmd {
   display: flex;
   align-items: center;
@@ -806,7 +771,6 @@ select {
   color: var(--success);
 }
 
-/* Pie de tarjeta separado por borde fino */
 .tool-card-footer {
   padding-top: 0.65rem;
   border-top: 1px solid var(--border-muted);
@@ -874,10 +838,6 @@ select {
   color: #ffffff;
   border-color: var(--accent);
 }
-
-/* ==========================================================================
-   4. Modal editorial de producto y Formulario (Bootstrap 5 personalizado)
-   ========================================================================== */
 
 .card {
   --bs-card-bg: var(--bg-surface);
@@ -950,7 +910,6 @@ select {
   font-size: 0.84rem;
 }
 
-/* 1. Cabecera Visual (Banner de Portada con gradiente de marca) */
 .modal-banner {
   --brand-color: #58a6ff;
   position: relative;
@@ -1123,7 +1082,6 @@ select {
   background-color: var(--bg-surface-hover);
 }
 
-/* Cuerpo del modal */
 .modal-body {
   padding: 1.6rem 1.75rem 1.85rem;
   display: flex;
@@ -1169,7 +1127,6 @@ select {
   color: var(--text-secondary);
 }
 
-/* 2. Vista Previa Gráfica (UI Mockup estructurado sin enlaces externos) */
 .ui-mockup-frame {
   --brand-color: #58a6ff;
   background-color: #0b0f14;
@@ -1263,7 +1220,6 @@ select {
   background-color: var(--brand-color);
 }
 
-/* Mockup: Tabla SQL */
 .mockup-sql-table {
   width: 100%;
   border-collapse: collapse;
@@ -1283,7 +1239,6 @@ select {
   font-weight: 600;
 }
 
-/* Mockup: Tarjetas de Contenedores / Nodos / Preview UI */
 .mockup-node-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1319,7 +1274,6 @@ select {
   font-weight: 600;
 }
 
-/* Mockup: Mini tarjeta UI de Frontend */
 .mockup-ui-card {
   padding: 0.75rem;
   background-color: #161b22;
@@ -1346,7 +1300,6 @@ select {
   background-color: color-mix(in srgb, var(--brand-color) 16%, transparent);
 }
 
-/* 3. Selector de gestor de paquetes */
 .pm-tabs {
   display: inline-flex;
   align-items: center;
@@ -1392,7 +1345,6 @@ select {
   word-break: break-all;
 }
 
-/* Dos columnas: Ingeniería + Casos de uso */
 .modal-two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1443,7 +1395,6 @@ select {
   border-radius: 999px;
 }
 
-/* Fila inferior: Herramientas similares clicables */
 .modal-similar-section {
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-muted);
@@ -1523,10 +1474,6 @@ select {
   }
 }
 
-/* ==========================================================================
-   Estado vacío y pie de página
-   ========================================================================== */
-
 .empty-state {
   padding: 3rem 1.5rem;
   text-align: center;
@@ -1599,10 +1546,6 @@ select {
   color: var(--accent);
 }
 
-/* ==========================================================================
-   5. Vista Inicio: Hero, Terminal Interactiva, Destacadas y Categorías
-   ========================================================================== */
-
 .view-panel {
   animation: viewFadeIn 220ms ease;
 }
@@ -1618,7 +1561,6 @@ select {
   }
 }
 
-/* Hero Section con malla/gradiente radial sutil */
 .hero {
   position: relative;
   padding: 2.75rem 2.25rem;
@@ -1761,7 +1703,6 @@ select {
   color: var(--text-primary);
 }
 
-/* Ventana interactiva de Terminal / Editor en el Hero */
 .code-window {
   background-color: #0b0f14;
   border: 1px solid var(--border-default);
@@ -1919,7 +1860,6 @@ select {
   color: #a5d6ff;
 }
 
-/* Encabezados de sección en Inicio y Stacks */
 .home-section {
   margin-bottom: 3rem;
 }
@@ -1965,7 +1905,6 @@ select {
   background-color: var(--bg-surface-hover);
 }
 
-/* Rejilla de 3 Herramientas Destacadas con portada gráfica */
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2151,7 +2090,6 @@ select {
   opacity: 0.8;
 }
 
-/* Accesos Rápidos por Categoría (5 tarjetas visuales compactas) */
 .quick-categories-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2206,10 +2144,6 @@ select {
   font-size: 0.74rem;
   color: var(--text-muted);
 }
-
-/* ==========================================================================
-   6. Vista Stacks Curados
-   ========================================================================== */
 
 .stacks-grid {
   display: grid;
@@ -2308,10 +2242,6 @@ select {
   border-radius: 50%;
   background-color: var(--chip-color, var(--accent));
 }
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
 
 @media (max-width: 1080px) {
   .hero-grid {
@@ -2464,10 +2394,6 @@ select {
   }
 }
 
-/* ==========================================================================
-   7. Constructor "Mi Stack" + Bootstrap 5 Offcanvas + Generador .ps1 / .sh
-   ========================================================================== */
-
 .btn-stack-nav {
   display: inline-flex;
   align-items: center;
@@ -2511,7 +2437,6 @@ select {
   color: #ffffff;
 }
 
-/* Botón + Stack compacto en cada tarjeta del directorio */
 .card-stack-btn {
   display: inline-flex;
   align-items: center;
@@ -2541,7 +2466,6 @@ select {
   color: var(--success);
 }
 
-/* Botón de Stack dentro del Modal de producto */
 .modal-btn-stack {
   display: inline-flex;
   align-items: center;
@@ -2570,7 +2494,6 @@ select {
   color: var(--success);
 }
 
-/* Botón cargar stack completo en la vista Stacks Curados */
 .stack-load-btn {
   margin-top: 0.35rem;
   width: 100%;
@@ -2592,7 +2515,6 @@ select {
   background-color: var(--accent-soft);
 }
 
-/* Bootstrap 5 Offcanvas personalizado */
 .custom-offcanvas {
   --bs-offcanvas-width: 470px;
   background-color: var(--bg-surface);
@@ -2776,10 +2698,6 @@ select {
   background-color: var(--accent-soft);
 }
 
-/* ==========================================================================
-   8. Vistas Editoriales: Nosotros, Historia y Encuesta de Satisfacción
-   ========================================================================== */
-
 .editorial-page {
   max-width: 1080px;
   margin: 0 auto;
@@ -2897,7 +2815,6 @@ select {
   text-align: right;
 }
 
-/* Línea de tiempo editorial (Historia) */
 .story-timeline {
   list-style: none;
   margin: 0;
@@ -2950,7 +2867,6 @@ select {
   gap: 0.5rem;
 }
 
-/* Encuesta de Satisfacción */
 .survey-rating-fieldset {
   border: 0;
   padding: 0;
@@ -3101,10 +3017,6 @@ select {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   9. Rediseño Minimalista del Directorio ("Precision Instrument" Raycast/Linear)
-   ========================================================================== */
-
 .catalog-meta-actions {
   display: inline-flex;
   align-items: center;
@@ -3141,7 +3053,6 @@ select {
   color: var(--text-primary);
 }
 
-/* Tarjeta ultra-limpia y respiratoria del Directorio */
 .tool-card {
   gap: 1.05rem;
   padding: 1.35rem 1.4rem;
@@ -3226,7 +3137,6 @@ select {
   color: var(--text-primary);
 }
 
-/* Modo Lista estilo Linear / Raycast */
 #tools-grid.is-list-mode {
   --bs-gutter-y: 0.65rem;
 }
@@ -3270,10 +3180,6 @@ select {
     border-top: 1px solid var(--border-muted);
   }
 }
-
-/* ==========================================================================
-   10. Modo Carrusel Showcase en el Directorio (Izquierda info / Derecha visual)
-   ========================================================================== */
 
 .view-mode-btn {
   width: auto;
@@ -3409,7 +3315,6 @@ select {
   text-align: right;
 }
 
-/* Barra de controles Anterior / Contador / Siguiente */
 .carousel-controls-bar {
   display: flex;
   align-items: center;
@@ -3466,7 +3371,6 @@ select {
   color: var(--text-primary);
 }
 
-/* Tira inferior de selección rápida centrada */
 .carousel-thumbs {
   display: flex;
   flex-wrap: wrap;
@@ -3522,10 +3426,6 @@ select {
     display: none;
   }
 }
-
-/* ==========================================================================
-   11. Hero Editorial Centrado de Bienvenida (KERNO)
-   ========================================================================== */
 
 .hero.hero-centered {
   position: relative;
@@ -3656,10 +3556,6 @@ select {
   }
 }
 
-/* ==========================================================================
-   12. Hero Panorámico Equilibrado (2 columnas + Bento visual)
-   ========================================================================== */
-
 .hero.hero-split {
   position: relative;
   padding: 2.5rem 0 2.25rem;
@@ -3769,16 +3665,11 @@ select {
   text-overflow: ellipsis;
 }
 
-/* ==========================================================================
-   13. Adaptación Responsiva Integral (Celular, Tablet y Escritorio)
-   ========================================================================== */
-
 html,
 body {
   overflow-x: clip;
 }
 
-/* Tablet y laptops medianas (< 1200px: Navbar colapsada) */
 @media (max-width: 1199.98px) {
   #primaryNavbar {
     padding: 0.85rem 0 1rem;
@@ -3816,7 +3707,6 @@ body {
   }
 }
 
-/* Tablet vertical (<= 991.98px) */
 @media (max-width: 991.98px) {
   .hero.hero-split {
     padding: 1.75rem 0 1.5rem;
@@ -3836,7 +3726,6 @@ body {
   }
 }
 
-/* Celular (<= 575.98px) */
 @media (max-width: 575.98px) {
   .header-container {
     padding-left: 0.85rem;
@@ -3871,7 +3760,6 @@ body {
     padding: 1rem 0.85rem 2.25rem;
   }
 
-  /* Hero móvil */
   .hero.hero-split {
     padding: 1.15rem 0 1.25rem;
     margin-bottom: 2rem;
@@ -3913,7 +3801,6 @@ body {
     font-size: 0.71rem;
   }
 
-  /* Encabezados de sección */
   .section-header {
     flex-direction: column;
     align-items: flex-start;
@@ -3924,7 +3811,6 @@ body {
     align-self: flex-start;
   }
 
-  /* Directorio y barra de filtros en móvil */
   .filter-bar-inner {
     padding: 0.55rem 0.85rem;
   }
@@ -3951,7 +3837,6 @@ body {
     justify-content: space-between;
   }
 
-  /* Carrusel en móvil */
   .carousel-stage {
     padding: 1.1rem 0.95rem;
     border-radius: 12px;
@@ -4005,12 +3890,10 @@ body {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Tarjetas en modo Cuadrícula */
   .tool-card {
     padding: 1.1rem;
   }
 
-  /* Modal editorial en móvil */
   .product-modal-dialog {
     margin: 0.5rem;
   }
@@ -4085,7 +3968,6 @@ body {
     font-size: 0.66rem;
   }
 
-  /* Offcanvas Mi Stack a ancho completo en móvil */
   .custom-offcanvas {
     --bs-offcanvas-width: 100vw;
   }
@@ -4094,7 +3976,6 @@ body {
     flex-direction: column;
   }
 
-  /* Nosotros, Historia y Encuesta en móvil */
   .editorial-title {
     font-size: 1.6rem;
   }
@@ -4138,7 +4019,6 @@ body {
     width: 100%;
   }
 
-  /* Footer en móvil */
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;

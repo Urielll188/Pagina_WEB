@@ -1,17 +1,7 @@
-/**
- * KERNO — Catálogo enriquecido de herramientas Open Source
- * Categorías:
- *  - Editores & IDEs
- *  - Frontend & UI
- *  - Backend & APIs
- *  - Bases de Datos
- *  - DevOps & CLI
- */
-
 const TOOLS_DATA = [
-  // =========================================================================
-  // Editores & IDEs
-  // =========================================================================
+  
+  
+  
   {
     id: "vscode",
     name: "Visual Studio Code",
@@ -140,9 +130,9 @@ const TOOLS_DATA = [
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4c4 4 8 4 12 0"/><path d="M6 20c4-4 8-4 12 0"/><path d="M6 4v16"/><path d="M18 4v16"/><path d="M6 12h12"/></svg>`
   },
 
-  // =========================================================================
-  // Frontend & UI
-  // =========================================================================
+  
+  
+  
   {
     id: "vite",
     name: "Vite",
@@ -272,9 +262,9 @@ const TOOLS_DATA = [
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10c1-3 3.5-4 6-3 2.5 1 4 3 6 2-1 3-3.5 4-6 3-2.5-1-4-3-6-2z"/><path d="M4 16c1-3 3.5-4 6-3 2.5 1 4 3 6 2-1 3-3.5 4-6 3-2.5-1-4-3-6-2z"/></svg>`
   },
 
-  // =========================================================================
-  // Backend & APIs
-  // =========================================================================
+  
+  
+  
   {
     id: "fastapi",
     name: "FastAPI",
@@ -404,9 +394,9 @@ const TOOLS_DATA = [
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3 5 5.5 5 9.5a5 5 0 1 1-10 0c0-2 1-4 2.5-5.5 0 2 1 3 2 3.5-.5-2.5-.5-5 .5-7.5z"/></svg>`
   },
 
-  // =========================================================================
-  // Bases de Datos
-  // =========================================================================
+  
+  
+  
   {
     id: "postgresql",
     name: "PostgreSQL",
@@ -536,9 +526,9 @@ const TOOLS_DATA = [
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="12" r="5.5"/><path d="M15.5 10.5H20a1.5 1.5 0 0 1 0 3h-4.5"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/></svg>`
   },
 
-  // =========================================================================
-  // DevOps & CLI
-  // =========================================================================
+  
+  
+  
   {
     id: "docker",
     name: "Docker",
@@ -668,9 +658,6 @@ const TOOLS_DATA = [
   }
 ];
 
-/**
- * Colecciones temáticas curadas para la vista "Stacks Curados"
- */
 const CURATED_STACKS = [
   {
     id: "fullstack-moderno",
